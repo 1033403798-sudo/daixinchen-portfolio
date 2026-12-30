@@ -34,7 +34,6 @@
     <li><a href="#ch2"><b>02</b><span>评测备注助手「听听」</span><em>TINGTING</em></a></li>
     <li><a href="#ch3"><b>03</b><span>三首 AI 音乐</span><em>SOUNDS</em></a></li>
     <li><a href="#ch4"><b>04</b><span>两部 AI 短片</span><em>FRAMES</em></a></li>
-    <li><a href="#faq"><b>05</b><span>常见问答</span><em>Q&amp;A</em></a></li>
   </ol>
 </nav>
 <div class="site-hud" aria-hidden="true"><span class="hud-no">00</span><i></i><span class="hud-t">起点</span></div>
@@ -305,25 +304,8 @@
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="sec" id="faq" data-tint="#2B3FA8,#5B7CFF" data-no="05" data-t="常见问答">
-  <div class="wrap faq">
-    <div class="sh rv"><span class="eyebrow caption-4"><span class="dot"></span>常见问答</span><h2 class="heading-3">关于这些作品的问答</h2><p class="body-3">每个数字背后都有明确口径。这里把容易被追问的地方先讲清楚。</p></div>
-    <div class="qa">
-      <details class="rv"><summary class="title-2">检测系统的准确率是多少？<span class="pm"></span></summary><div class="ans body-3">目前没有“整体准确率”这个数字，因为还没有在大规模人工标注集上统计过。能给出的都是有口径的指标：响度与标准实现的偏差不超过 0.08 LU，已知缺陷样本 19/19 判对，真实录音用例 21/21 通过。下一步是用 50 到 100 首人工标注过的 AI 歌曲建立准确率基线。</div></details>
-      <details class="rv"><summary class="title-2">19/19 指的是什么？<span class="pm"></span></summary><div class="ans body-3">19 个合成样本，每个都人为注入一种已知缺陷，比如削波、截频、咔嗒声、反相、底噪、交流声，覆盖 4 类音频和 5 种格式。它证明检测逻辑是对的，不等于在真实 AI 音乐上的准确率。</div></details>
-      <details class="rv"><summary class="title-2">为什么所有模型都在本地跑？<span class="pm"></span></summary><div class="ans body-3">一是评测样本往往未公开，不应该上传到外部服务；二是结果要可复现。本机的 Apple GPU 推理会崩溃，所以统一改用 CPU，换来结果确定。代价是一首 3 分钟的歌完整分析约需 80 到 100 秒。</div></details>
-      <details class="rv"><summary class="title-2">模型给出的“好听”可信吗？<span class="pm"></span></summary><div class="ans body-3">它是对普通听众平均感受的预测，只作参考。Audiobox 内部降采样到 16 kHz，对削波也不敏感，所以失真结论以信号层为准；有明显失真时，“好听”最高只能判“一般”。旋律记忆点和编曲创意，仍然需要人工试听。</div></details>
-      <details class="rv"><summary class="title-2">「听听」会替代人工听辨吗？<span class="pm"></span></summary><div class="ans body-3">不会。它不听音频，只基于评测员的描述推理和表达。证据不足时只追问一个关键问题，拿不准就标“待确认”，并且只使用团队既有标签，不自造、不改等级。</div></details>
-      <details class="rv"><summary class="title-2">「听听」用到内部规范，安全吗？<span class="pm"></span></summary><div class="ans body-3">标签库和内部 SOP 只在本机使用，不打包外发。这个页面上的标签名称、严重程度和示例全部是脱敏示意。</div></details>
-      <details class="rv"><summary class="title-2">你在这些项目里具体做了什么？<span class="pm"></span></summary><div class="ans body-3">检测系统和「听听」都是独立完成：从制定检测 SOP 和判定规则，到产品设计、开发、构造测试样本和验收。短片里我负责构思、分镜和镜头语言的把控。</div></details>
-      
-    </div>
-  </div>
-</section>
-
 <!-- FINAL CTA -->
-<section class="final" data-tint="#2B3FA8,#FF8A3D" data-no="06" data-t="谢谢">
+<section class="final" data-tint="#2B3FA8,#FF8A3D" data-no="05" data-t="谢谢">
   <div class="wrap"><div class="box2 rv">
     <div><span class="eyebrow caption-4"><span class="dot"></span>谢谢你听到这里</span></div>
     <h2 class="heading-2 mt24">懂内容，懂评测，<br>也懂怎么把评测做成工具</h2>

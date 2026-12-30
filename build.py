@@ -25,8 +25,11 @@ for mark,cid,word,no,k,t,s,img,st,tint,sid in CH:
     body=body.replace(m,cover+m,1)
     body=body.replace('class="wcard rv" href="#%s"'%sid,'class="wcard rv" href="#%s"'%cid,1)
     body=body.replace('<section class="wk" id="%s">'%sid,'<section class="wk" id="%s" data-tint="%s" data-no="%s" data-t="%s">'%(sid,tint,no,t),1)
-body=body.replace('<section class="sec" id="faq">','<section class="sec" id="faq" data-tint="#2B3FA8,#5B7CFF" data-no="05" data-t="常见问答">',1)
-body=body.replace('<section class="final">','<section class="final" data-tint="#2B3FA8,#FF8A3D" data-no="06" data-t="谢谢">',1)
+# FAQ section removed at the user's request
+fa=body.index('<!-- FAQ -->');fb=body.index('<!-- FINAL CTA -->')
+body=body[:fa]+body[fb:]
+assert 'id="faq"' not in body
+body=body.replace('<section class="final">','<section class="final" data-tint="#2B3FA8,#FF8A3D" data-no="05" data-t="谢谢">',1)
 assert 'privacy.html' not in body and 'index.html' not in body, 'link'
 t=open('one.src.html').read().replace('{{WORKS_BODY}}',body)
 def svg(n):
