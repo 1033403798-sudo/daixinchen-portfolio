@@ -1,0 +1,11 @@
+# Render Blueprint: a pure static site, no build step.
+services:
+  - type: web
+    name: daixinchen-portfolio
+    runtime: static
+    buildCommand: echo "static site, nothing to build"
+    staticPublishPath: .
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=604800

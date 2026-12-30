@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html data-page-node-id="BAb0qLBQmPoKVSHBw9vqKO" data-sp-mode="scroll" lang="zh-CN">
+<head data-page-node-id="ccimx7v71NlVvv4yBTVn54">
+
+<meta data-page-node-id="YwS6kdxTSnGsrsx8IjMStU" charset="utf-8">
+<meta data-page-node-id="a8LCUAe978lvckqEn7AarR" content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
+<title data-page-node-id="hEdyrY6akR9SMmWfLoKVM0" data-pnid-children="zQlB6e5k3VhtnbSkvTVTyC">AI 音频评测备注助手「听听」｜项目作品集</title>
+<style data-page-node-id="IcHCl4LhzluHykapSucgH3" data-pnid-children="gY7ebAcUlSqq2uG1YvYvu2">
+:root {
+  --accent: #2d5b9a; --accent2: #3f8f86; --accent3: #c9773b;
+  --bg: #fbfaf8; --bg-alt: #f3f1ed; --panel: #ffffff;
+  --text: rgba(0,0,0,0.88); --strong: rgba(0,0,0,0.95);
+  --muted: rgba(0,0,0,0.56); --dim: rgba(0,0,0,0.38);
+  --border: rgba(0,0,0,0.08); --border-strong: rgba(0,0,0,0.14);
+  --radius-sm: 6px; --radius: 8px; --radius-lg: 12px; --radius-xl: 16px;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --serif: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+  --shadow: rgba(0,0,0,0.04) 0 4px 18px, rgba(0,0,0,0.027) 0 2px 8px, rgba(0,0,0,0.02) 0 0.8px 3px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: 16px; line-height: 1.75; -webkit-font-smoothing: antialiased; overflow-wrap: break-word;
+}
+img { max-width: 100%; height: auto; }
+svg, canvas, iframe { max-width: 100%; }
+a { color: var(--accent); }
+strong { color: var(--strong); font-weight: 650; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* Hero */
+.doc-hero {
+  background:
+    radial-gradient(ellipse 60% 70% at 100% 0%, rgba(63,143,134,0.10), transparent),
+    radial-gradient(ellipse 50% 60% at 0% 100%, rgba(45,91,154,0.08), transparent),
+    var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.hero-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: center; padding: 96px 0 72px; min-height: min(100svh, 760px); }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--accent2); text-transform: uppercase; margin-bottom: 24px; }
+.doc-hero h1 { margin: 0 0 16px; font-size: clamp(32px, 5vw, 60px); line-height: 1.08; letter-spacing: -0.035em; font-weight: 800; color: var(--strong); }
+.doc-hero h1 em { font-style: normal; background: linear-gradient(120deg, #2d5b9a, #3f8f86); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lede { font-size: clamp(16px, 1.9vw, 19px); color: var(--text); max-width: 34em; margin: 0 0 32px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px; color: var(--muted); }
+.meta b { display: block; font-size: 12px; font-weight: 500; color: var(--dim); letter-spacing: .04em; }
+.meta span { color: var(--strong); font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.chips span { font-size: 12px; padding: 4px 12px; border-radius: 9999px; border: 1px solid var(--border-strong); color: var(--muted); background: var(--panel); }
+
+.transform { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: rgba(50,50,93,0.18) 0 30px 45px -30px, rgba(0,0,0,0.08) 0 18px 36px -18px; padding: 24px; }
+.tf-label { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--dim); margin-bottom: 8px; }
+.tf-in { font-size: 24px; font-weight: 700; color: var(--strong); padding: 16px; border-radius: var(--radius); background: var(--bg-alt); }
+.tf-in code { font-family: var(--mono); font-size: 14px; color: var(--accent); margin-right: 8px; font-weight: 600; }
+.tf-arrow { display: flex; align-items: center; gap: 8px; margin: 16px 0; color: var(--accent2); font-size: 12px; font-family: var(--mono); }
+.tf-arrow::before, .tf-arrow::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(63,143,134,.5)); }
+.tf-arrow::after { background: linear-gradient(270deg, transparent, rgba(63,143,134,.5)); }
+.tf-out { border-left: 3px solid var(--accent); padding: 8px 0 8px 16px; }
+.tf-tag { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: var(--radius-sm); background: rgba(45,91,154,.08); color: var(--accent); margin-bottom: 8px; }
+.tf-note { margin: 0; font-size: 15px; color: var(--text); }
+.tf-foot { margin-top: 16px; font-size: 12px; color: var(--dim); }
+
+/* Metrics */
+.metrics { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 16px; margin: -40px 0 0; position: relative; }
+.metric { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow); }
+.metric .num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; color: var(--accent); letter-spacing: -.03em; line-height: 1.1; }
+.metric .num small { font-size: .5em; color: var(--muted); font-weight: 500; margin-left: 4px; }
+.metric .lbl { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+/* Sections */
+section.blk { padding: 96px 0 0; }
+.sec-head { display: grid; grid-template-columns: 120px 1fr; gap: 24px; margin-bottom: 40px; }
+.sec-num { font-family: var(--mono); font-size: 14px; color: var(--accent2); padding-top: 8px; letter-spacing: .08em; }
+.sec-head h2 { margin: 0 0 8px; font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.02em; line-height: 1.2; color: var(--strong); }
+.sec-head p { margin: 0; color: var(--muted); max-width: 40em; }
+.sec-body { margin-left: 144px; }
+
+/* Problems: zig-zag list */
+.problems { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.prob { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow); }
+.prob:first-child { grid-row: span 2; background: linear-gradient(160deg, #ffffff 40%, #eef3f9); }
+.prob h3 { margin: 0 0 8px; font-size: 18px; color: var(--strong); }
+.prob p { margin: 0; font-size: 15px; color: var(--text); }
+.prob .k { font-family: var(--mono); font-size: 12px; color: var(--accent3); letter-spacing: .06em; margin-bottom: 8px; display: block; }
+.quote-voice { margin-top: 16px; font-family: var(--serif); font-size: 20px; color: var(--muted); }
+.quote-voice span { display: inline-block; padding: 2px 10px; margin: 4px 8px 4px 0; border-radius: var(--radius-sm); background: var(--bg-alt); color: var(--strong); }
+
+/* Role */
+.role-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.role-step { flex: 1 1 160px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; position: relative; }
+.role-step b { display: block; font-size: 15px; color: var(--strong); margin-bottom: 4px; }
+.role-step span { font-size: 13px; color: var(--muted); }
+.role-step i { font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--accent2); }
+
+/* Quote */
+.quote-block { margin: 0; padding: 32px 40px; border-left: 3px solid var(--accent); background: var(--panel); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; box-shadow: var(--shadow); }
+.quote-block p { margin: 0; font-family: var(--serif); font-size: clamp(22px, 2.6vw, 30px); line-height: 1.5; color: var(--strong); }
+.quote-block cite { display: block; margin-top: 16px; font-style: normal; font-size: 14px; color: var(--muted); }
+
+/* Pipeline */
+.pipeline { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin-top: 32px; }
+.pipe { flex: 1 1 120px; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; position: relative; }
+.pipe .n { font-family: var(--mono); font-size: 11px; color: var(--accent2); }
+.pipe b { display: block; font-size: 15px; color: var(--strong); margin: 4px 0; }
+.pipe span { font-size: 13px; color: var(--muted); line-height: 1.5; display: block; }
+.pipe.hl { border-color: rgba(45,91,154,.35); background: #f4f7fb; }
+
+/* Bento capabilities */
+.bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.cap { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow); transition: transform .25s cubic-bezier(.2,0,0,1), box-shadow .25s ease; }
+.cap:hover { transform: translateY(-2px); box-shadow: rgba(50,50,93,0.16) 0 24px 40px -24px, rgba(0,0,0,0.06) 0 12px 24px -12px; }
+.cap:active { transform: scale(.99); }
+.c1 { grid-column: span 4; background: linear-gradient(200deg, #ffffff 30%, #eef6f4); }
+.c2 { grid-column: span 2; }
+.c3 { grid-column: span 2; }
+.c4 { grid-column: span 4; }
+.c5 { grid-column: span 3; }
+.c6 { grid-column: span 3; }
+.cap .ic { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: .06em; }
+.cap h3 { margin: 8px 0; font-size: 19px; color: var(--strong); }
+.cap p { margin: 0; font-size: 15px; color: var(--text); }
+.cap .eg { margin-top: 16px; font-size: 13px; color: var(--muted); padding: 8px 12px; border-radius: var(--radius-sm); background: var(--bg-alt); }
+
+/* Comparison */
+.cmp { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.cmp-row { display: grid; grid-template-columns: 2fr 3fr; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); }
+.cmp-in { padding: 24px; background: var(--bg-alt); border-right: 1px solid var(--border); }
+.cmp-out { padding: 24px; }
+.cmp .cap-l { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--dim); display: block; margin-bottom: 8px; }
+.cmp .say { font-size: 18px; font-weight: 650; color: var(--strong); }
+.cmp .why { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.cmp .tag { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: var(--radius-sm); margin: 0 8px 8px 0; }
+.t-hi { background: rgba(201,119,59,.12); color: #9a5420; }
+.t-mid { background: rgba(45,91,154,.08); color: var(--accent); }
+.t-lo { background: rgba(63,143,134,.10); color: #2c6c65; }
+.cmp .note { margin: 0; font-size: 15px; color: var(--text); }
+.cmp .flag { margin-top: 8px; font-size: 13px; color: #9a5420; }
+.disclaimer { font-size: 13px; color: var(--dim); margin-top: 16px; }
+
+/* Timeline */
+.timeline { list-style: none; padding: 0; margin: 0; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, #2d5b9a, rgba(63,143,134,0)); }
+.timeline li { position: relative; padding: 0 0 32px 40px; }
+.timeline li::before { content: ""; position: absolute; left: 0; top: 8px; width: 16px; height: 16px; border-radius: 50%; background: var(--panel); border: 3px solid var(--accent); }
+.timeline .v { font-family: var(--mono); font-size: 12px; color: var(--accent2); }
+.timeline b { display: block; font-size: 17px; color: var(--strong); margin: 4px 0; }
+.timeline p { margin: 0; color: var(--text); font-size: 15px; max-width: 46em; }
+
+/* Results */
+.results { display: grid; grid-template-columns: 3fr 2fr; gap: 16px; }
+.res-main { background: linear-gradient(145deg, #2d5b9a, #2f7a74); color: #fff; border-radius: var(--radius-xl); padding: 32px; box-shadow: rgba(45,91,154,.25) 0 24px 48px -24px; }
+.res-main .big { font-family: var(--mono); font-size: clamp(40px, 6vw, 64px); font-weight: 700; letter-spacing: -.04em; line-height: 1; }
+.res-main .big small { font-size: .4em; font-weight: 500; opacity: .8; margin-left: 8px; }
+.res-main p { margin: 16px 0 0; color: rgba(255,255,255,.88); }
+.res-main .bar { margin-top: 24px; display: grid; gap: 8px; }
+.res-main .bar div { height: 10px; border-radius: 9999px; background: rgba(255,255,255,.9); }
+.res-main .bar div.after { width: 66.7%; background: rgba(255,255,255,.55); }
+.res-main .bar span { font-size: 12px; color: rgba(255,255,255,.75); font-family: var(--mono); }
+.res-list { display: grid; gap: 16px; }
+.res-item { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px 24px; box-shadow: var(--shadow); }
+.res-item b { display: block; color: var(--strong); font-size: 16px; }
+.res-item span { font-size: 14px; color: var(--muted); }
+
+/* Reflection accordion */
+details { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 0 24px; margin-bottom: 16px; box-shadow: var(--shadow); }
+summary { cursor: pointer; list-style: none; padding: 20px 0; font-weight: 650; color: var(--strong); display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-family: var(--mono); color: var(--accent); font-size: 18px; transition: transform .3s ease; }
+details[open] summary::after { transform: rotate(45deg); }
+details p, details ul { margin: 0 0 20px; color: var(--text); font-size: 15px; }
+details ul { padding-left: 20px; }
+details li { margin: 4px 0; }
+
+/* Footer */
+.doc-footer { margin-top: 96px; padding: 40px 0 calc(48px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--border); background: var(--bg-alt); }
+.doc-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--muted); }
+.doc-footer .safe { max-width: 40em; }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s cubic-bezier(.16,1,.3,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; padding: 72px 0 72px; min-height: 0; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+  .sec-head { grid-template-columns: 1fr; gap: 8px; }
+  .sec-body { margin-left: 0; }
+  .bento { grid-template-columns: 1fr 1fr; }
+  .c1, .c4 { grid-column: span 2; }
+  .c2, .c3, .c5, .c6 { grid-column: span 1; }
+}
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .wrap { padding: 0 16px; }
+  .hero-grid { padding: 48px 0 64px; }
+  .metrics { grid-template-columns: 1fr; margin-top: -32px; }
+  section.blk { padding-top: 64px; }
+  .problems { grid-template-columns: 1fr; }
+  .prob:first-child { grid-row: auto; }
+  .bento { grid-template-columns: 1fr; }
+  .c1, .c2, .c3, .c4, .c5, .c6 { grid-column: span 1; }
+  .cmp-row { grid-template-columns: 1fr; }
+  .cmp-in { border-right: none; border-bottom: 1px solid var(--border); }
+  .results { grid-template-columns: 1fr; }
+  .quote-block { padding: 24px; }
+  .doc-footer { margin-top: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .cap, summary::after { transition: none; }
+}
+</style>
+</head>
+<body data-page-node-id="5wINAREeDhBUBIN4xYfojQ">
+
+<header data-page-node-id="JejsgSzFRke4zvKoaaoPLU" class="doc-hero">
+  <div data-page-node-id="lVBEG8JDHGVpcYdidjcxoz" class="wrap hero-grid">
+    <div data-page-node-id="k2TdjinWAgYdRnK4GIRnVT">
+      <div data-page-node-id="6wl3XSzpAWf5GjAE1M7F9J" class="eyebrow"><!--pnid:ZoZ4FMvh2cg1XyqKGDfF7o-->Portfolio · AI Agent · 评测流程优化</div>
+      <h1 data-page-node-id="94HdD8M8mhNTZZAoJBSTVs"><!--pnid:HENbIQI26bjEW5Rqx2g4Ap-->AI 音频评测备注助手<br data-page-node-id="s7G8symJxQNf9nVlSjuVIT"><em data-page-node-id="w7HoKQylF4eVnYQfi7zkgM"><!--pnid:zrFFOOSxiFSEPCkK0ll1z6-->「听听」</em></h1>
+      <p data-page-node-id="wiBh1tdg9D1F22rM2JSS0b" class="lede"><!--pnid:opgUdz8FMyLqA0JhfXPdRj-->把评测员口语化的听感描述，转写成<strong data-page-node-id="76u6GA0vKqFRQws6XlRs44"><!--pnid:pN6Cohvi8gkliRxKcUh76z-->专业、统一、可直接提交</strong><!--pnid:f1hOesGM6VGQbrpRwGKzMH-->的评测备注，并完成标签推断与录入校验。</p>
+      <div data-page-node-id="tUJn4g4YCGPJwg6AoRYbac" class="meta">
+        <div data-page-node-id="Ikpsp87g3Yn6cB3zey5IAE"><b data-page-node-id="h6icbuRoiagOmcwNIPz8FZ"><!--pnid:qqzhE690K0pXZqnBtaEbVt-->角色</b><span data-page-node-id="CewT2FZcUtOdmbSoyc8ETU"><!--pnid:H8XpCmepVxhrbpnTjBY2dI-->独立设计与搭建</span></div>
+        <div data-page-node-id="gkztLe0OUYthmPvxspF5vj"><b data-page-node-id="DZb4i0Qf71h6X66QDgyeyV"><!--pnid:tWkIJQZaUkRx410de5aLHt-->时间</b><span data-page-node-id="zbuu8tki4oW1Qzl9ApLPbn"><!--pnid:CZhyIhBfyg7XIdKLxdEkKg-->2026.12</span></div>
+        <div data-page-node-id="hZ7HVNmT8jFAeVdfZDrGLb"><b data-page-node-id="M4xdlHxrh0rj1VXAUfe7HU"><!--pnid:WxhL1FPB4iQtjTD13jRFqO-->使用范围</b><span data-page-node-id="8RYTlWYtGwzq2cFSZF8OTO"><!--pnid:n18KSR4mL2tMqnAkbI86zi-->7 人评测团队</span></div>
+        <div data-page-node-id="xcs5ZM6IS5IhmghM9yex5H"><b data-page-node-id="q9Q8OPg1gUXXE9C90KPSAV"><!--pnid:6ZXedFo2zS2yzKa7XCIMUG-->作者</b><span data-page-node-id="RjlNfPDI8W153KewOkWln9"><!--pnid:lkJAeVo2mC6dlMPqriLlx1-->代欣辰</span></div>
+      </div>
+      <div data-page-node-id="5ph8HpHeKcqq0aQioR4hT6" class="chips"><span data-page-node-id="EZOWFs7uhdCjKYbM4zEbVt"><!--pnid:nIzhhecO2yZS7CT1mYxrBS-->Agent 设计</span><span data-page-node-id="TogBtAQAFlEE72vDlstahh"><!--pnid:KZs2pqUELyn9epg67eXjgw-->Prompt 工程</span><span data-page-node-id="1WTjTJ4lnj3I2SN8DDgdoM"><!--pnid:uzqTGK6S5Cjb7m1qGFBhl1-->评测规则建模</span><span data-page-node-id="Y6aSiWSWSwfl3ILrKNapy4"><!--pnid:D1Ch4VZmURrQs8XeKlKqUH-->团队推广</span></div>
+    </div>
+    <div data-page-node-id="xlHaDCISJLMwws3Db0IXA2" aria-label="输入输出示意" class="transform">
+      <div data-page-node-id="a3A6xvHAad4d9yOHdjajjE" class="tf-label"><!--pnid:NUl3omGwpHUAdHY86VSM0M-->INPUT · 评测员输入</div>
+      <div data-page-node-id="0TuA4skaM87RD2iVVM2mZ7" class="tf-in"><code data-page-node-id="lYpOrPDdUCCIEEK8DX3SnP" data-pnid-children="eRgCBMi5ZuMJUJnxzhrD1Q">音效</code><!--pnid:osLLpK5SvUhcKWhLns1KTk-->发闷，轰耳</div>
+      <div data-page-node-id="5z9CbaDD8A4niJjTljgAVr" class="tf-arrow"><!--pnid:nlAF6vEvRm0mGTez5NF4H2-->听听 · 推理 / 校验 / 转写</div>
+      <div data-page-node-id="R0bVnEDfI2KqIfdRihlU5Y" class="tf-label"><!--pnid:GJwLgEXJbqrTa9Ul4ya7lt-->OUTPUT · 专业备注</div>
+      <div data-page-node-id="68Fhjy1gT6GjUWWr0Hpjga" class="tf-out">
+        <span data-page-node-id="Wv2c7qu5H11eE7dbkuM5wu" class="tf-tag"><!--pnid:qPSKuJFu4t5G292OLydTcg-->音质类 · 音效清晰度问题｜高严重度</span>
+        <p data-page-node-id="NJqoiSbnxwrlMfNz2USTan" class="tf-note"><!--pnid:YNhTItaSESvehrkl30TO0j-->AB 音效发闷、轰耳，低频过重、缺少高频，疑似削波失真，清晰度不足，听感不适。</p>
+      </div>
+      <div data-page-node-id="X9qzLAkaPXxmHDf6J7ZEBt" class="tf-foot"><!--pnid:e4fFeSv70qrCM6PCHWF9EF-->标签名称为脱敏示意，非真实评测规范</div>
+    </div>
+  </div>
+</header>
+
+<div data-page-node-id="REEfpPBU78DMJqSPcAHko3" class="wrap">
+  <div data-page-node-id="5LN51KuEu4cyWOtHglaJpw" aria-label="关键成果" class="metrics">
+    <div data-page-node-id="qnZnj24bYC7LEgxsMU8PIY" class="metric"><div data-page-node-id="S1BYEOcGUcpoG0DgjpqgfV" class="num"><!--pnid:YxaDNSYevJ4CSyaaE8IYAq-->360<small data-page-node-id="q4y3VjtwAVEVmXF45OEyY9"><!--pnid:2ZFwUlkMvcdh3MiiS18gSU-->秒</small><!--pnid:MnleFdfPK7CyaEpnFoSqyN--> → 240<small data-page-node-id="sAaLLrWaOxVnqC1P3NL16Y"><!--pnid:XqtRGu6Dy68G6fqSXXf4UH-->秒</small></div><div data-page-node-id="cWgBNF9nFwhMuF2Rh92Ust" class="lbl"><!--pnid:MXPDuSdBqkYg5CwyrPfuNK-->单条标注平均耗时</div></div>
+    <div data-page-node-id="U6xXTe6GcS1G1HKLwRgXVC" class="metric"><div data-page-node-id="7YJTO7g0DDHcDJaSvFNxUY" class="num"><!--pnid:2Uqe83qA26CM5c6oilDFOC-->↓33<small data-page-node-id="pMWSBFgHBgdmFYZfOvlkOA"><!--pnid:0EVlXRppP47XTUwh9uYlGZ-->%</small></div><div data-page-node-id="IN6zgelyQcdH85iv9lJfBN" class="lbl"><!--pnid:tzDbA1PtTGXbOLwwGRnOLL-->单条耗时缩短</div></div>
+    <div data-page-node-id="v0rzYtSGxJg0366KIpzR3G" class="metric"><div data-page-node-id="mszEdRG82al2vy1MYkOScu" class="num"><!--pnid:Q26zmY0MhKl1PdPR9OkJfR-->7<small data-page-node-id="8vWy78YkQQ2pxYjHcOBatO"><!--pnid:9yuEL3qQt3ioYBTzOBKvxc-->人</small></div><div data-page-node-id="3wYd3ZdMre1FZgD1IK8xbe" class="lbl"><!--pnid:g6QfrlygGv9u8P1eaL2T9g-->团队推广使用</div></div>
+    <div data-page-node-id="bGeSTNLTXCloVCclAxJdO5" class="metric"><div data-page-node-id="6gTWu8GV5AmeQo51dngqfl" class="num"><!--pnid:GR87Av4pfzK4UojFcwZ4mj-->12<small data-page-node-id="CDdepVf8xn9uf2NURa5hUG"><!--pnid:e6asbAmPHNmiNEnMRlqh2k-->个</small></div><div data-page-node-id="5AgssvnucxiF2bNATPdaME" class="lbl"><!--pnid:EUExCocKboE8gdjVfR9021-->典型案例沉淀为判定文档</div></div>
+  </div>
+
+  <section data-page-node-id="eKZBAziUpMokrPH5wjpp2p" class="blk reveal" id="problem">
+    <div data-page-node-id="zZ1PQysOH1rXRrcgI7DHpI" class="sec-head">
+      <div data-page-node-id="vpbCQXdwoTTfD1TahWSDiX" class="sec-num"><!--pnid:4FHJeU3Dvt6HaNT8ky9uzD-->01 / 背景</div>
+      <div data-page-node-id="wEBWum1IKoSjUxQtmjtX5y"><h2 data-page-node-id="uxTnW7mZUyflf6KWvEEAUP"><!--pnid:eH3Nc0OAdzsoHWdbypR80t-->听得出问题，却写不好备注</h2><p data-page-node-id="bocCfxlrtsdQSXa7X3uBdy"><!--pnid:J64cnCpeHaNpp3wjtHSGZA-->音频评测里最耗时的环节，不是听，而是把听感准确地翻译成规范语言。</p></div>
+    </div>
+    <div data-page-node-id="9bIhiJgiIUJOUdUzsjwMG7" class="sec-body">
+      <div data-page-node-id="nPuVvZv0SxcYxAqSssttjw" class="problems">
+        <div data-page-node-id="xsfbvEyTSZy5mOFhJ21AzY" class="prob">
+          <span data-page-node-id="2iTCRlCpc4NlSypUurkZF3" class="k"><!--pnid:mL0refefUAjO9mnb4BVHTH-->PAIN 01</span>
+          <h3 data-page-node-id="ctHUKPZe6xzpOO4ppm2P1F"><!--pnid:pBltNqqURxb8y173SrNdRA-->口语记录，写法五花八门</h3>
+          <p data-page-node-id="0Roo62wtcMl6nMhq1BhZ47"><!--pnid:KopGJWuh7JHhXDe5fBmMpw-->评测员习惯用两三个字记录问题，备注缺少「哪个声音、什么现象、什么影响」，复核需要反复回听确认。</p>
+          <div data-page-node-id="5N0L47i0A73zwk1O33A5L1" class="quote-voice"><span data-page-node-id="sxLqWhGgFUDKpxkIOGSF2d"><!--pnid:P79syHeCs1mYvWeoFnHxjd-->发闷</span><span data-page-node-id="eU9uXqa7h6f1m2NVTTYCnp"><!--pnid:P5AwGChSjalUcbaeScbra2-->轰耳</span><span data-page-node-id="3cFkJv5jYBExDvZlJCjpK3"><!--pnid:ZcRyIzBasABI23TSKHYa6F-->颗粒感</span><span data-page-node-id="GNgjS3XknqShByfGfNvbza"><!--pnid:hSj1rN4fAYYLTSwRUvTXqc-->没脚步声</span><span data-page-node-id="nVgSQ7XedYpblUz5cwXamP"><!--pnid:V1vetWdcIsiGi0BaBSEU0A-->刺耳</span></div>
+        </div>
+        <div data-page-node-id="7bq5JUS3lWaJ0p9M2L2E4L" class="prob">
+          <span data-page-node-id="vmjnF3HLdtSYDAhxK71keZ" class="k"><!--pnid:sHmRYaD2zfL0QCkiUTWhAC-->PAIN 02</span>
+          <h3 data-page-node-id="XD29C20CJnACUcfud3WoV9"><!--pnid:rS8JX4wufNjIkD5Kdt9GaO-->标签多、编号冲突、易混项多</h3>
+          <p data-page-node-id="Fujiskge8RqRfJGYbdjGnm"><!--pnid:myyJ7yFDQb3kQxGyq5BVRZ-->评测规范包含数十条细项标签，不同类别间编号重复；部分易混标签的严重等级相差很大，标错影响结论。</p>
+        </div>
+        <div data-page-node-id="f2pBO56AEw8DN69jcOIRlD" class="prob">
+          <span data-page-node-id="4odTkVoIfnSK9IBsHW1ldd" class="k"><!--pnid:viA4K5QckiNscgX12jS9ap-->PAIN 03</span>
+          <h3 data-page-node-id="brSlxTqRTKFscUbAf8J4x9"><!--pnid:iAArhSnqWcq6LtUqD5YTN4-->尺度靠经验口口相传</h3>
+          <p data-page-node-id="xdaBDIWrviHEcI1Zaa6PE2"><!--pnid:7od1JbPvJltlm6i04UDgpO-->判定依据分散在个人经验中，新人上手慢，团队内备注口径难以统一。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-page-node-id="DiNskiKDJToFaRYdKdixMK" class="blk reveal" id="role">
+    <div data-page-node-id="gah8cL56NL98oyRvXwoybT" class="sec-head">
+      <div data-page-node-id="JyKHhcSaSCmTCU4MirBs4X" class="sec-num"><!--pnid:dFOKQPdrMQCSmL2NiybEoQ-->02 / 角色</div>
+      <div data-page-node-id="rIUrSYOMgPq4W7hu7x6DWd"><h2 data-page-node-id="NzILoFJYryz15mPsQyfZgJ"><!--pnid:1BtaknWJDiJO8WiV8DxtAC-->从发现问题到团队落地，全程独立完成</h2><p data-page-node-id="uSWimVuL7sw37ctaYf7Mgd"><!--pnid:91yJYwlTDPkd2BOa5BE6UN-->不是写一段提示词，而是把一线评测经验建模成可复用的规则系统。</p></div>
+    </div>
+    <div data-page-node-id="d9qSwmq4BdXe0DVXJt6LtW" class="sec-body">
+      <div data-page-node-id="2NkxuNp1iT3opWowiLXJor" class="role-row">
+        <div data-page-node-id="qdKKs44Udb7XzcHN30Gh4M" class="role-step"><i data-page-node-id="IRGJWXo5BChWD78Bm2xfj5"><!--pnid:VeqlRHJuXqtq5fKI3NXejQ-->STEP 1</i><b data-page-node-id="FKTnIuRY8NMqLxxuLj9GXK"><!--pnid:CeYm4kXK4nKrkIhABlawHa-->问题洞察</b><span data-page-node-id="R2ZTdJR06G2lR0dnrvAntu"><!--pnid:cPnuYLEy6FH4cXwkkyAjdo-->梳理日常标注中的错标与低效环节</span></div>
+        <div data-page-node-id="N0J2Wn4FfR2lcaLB1dfsj4" class="role-step"><i data-page-node-id="ALWxJiqyN4Jb1TuNbKjcqu"><!--pnid:zAA46gHXPchV3l3SqYuO1Z-->STEP 2</i><b data-page-node-id="TvO2SCMHArfCXL8xOJPAss"><!--pnid:agpG4w5nVH1dRZDFob5YEt-->规则建模</b><span data-page-node-id="BbcCTDSmEC8hPurSI6QqO5"><!--pnid:afbTpXxYei5JZX5FwoQFQN-->设计判定流程、易混区分与证据规则</span></div>
+        <div data-page-node-id="NKxQuXrfpux1z2vLJKatFI" class="role-step"><i data-page-node-id="0zLC1NkcKnh8mFAppT9uG8"><!--pnid:INu4rp0mIJKCM4EAPycc0l-->STEP 3</i><b data-page-node-id="hqfus5gnUlUgjXpCApHXS8"><!--pnid:zOUCEm8tG7hlS6ioI5sa8A-->Agent 搭建</b><span data-page-node-id="Nj6sQTCq2Pii0ce5UvCbhf"><!--pnid:WebnVbmkFmujmpIEDfF09l-->编写角色、流程与输出规范</span></div>
+        <div data-page-node-id="A7c45Pq8lP8dyMcIAzVnlL" class="role-step"><i data-page-node-id="URPhOrDsejXJMbvDdpr7SG"><!--pnid:4Ivb0YwmsddhcQDIGxKW2f-->STEP 4</i><b data-page-node-id="HEJJqE626HHOtMIRb1KdTJ"><!--pnid:Tpuh1jEhhacfNQYxqTS3Tq-->实战迭代</b><span data-page-node-id="7aflaVoHF1IbIFsgqwVXQb"><!--pnid:H7oVhmKP4r8LfsyLhrcrri-->在真实标注中持续修正口径</span></div>
+        <div data-page-node-id="V7qf9TXOWbw6EKQnrBhfBu" class="role-step"><i data-page-node-id="Fl5PpObfCe6wwrEuTYsZGd"><!--pnid:jaup7Bad485MJXzUnMjixS-->STEP 5</i><b data-page-node-id="1fvLocyWopan7jeDXVfYuk"><!--pnid:xAUWs4cyICR5sYLVRfy28t-->推广沉淀</b><span data-page-node-id="QkjCItrngHfS8Saz4fJz2Q"><!--pnid:bASjTu41Fz4oY6Sv3wIR4t-->统一口径打包分发，输出规则文档</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-page-node-id="JkqetPfJy5V6i6OsdSNtOn" class="blk reveal" id="approach">
+    <div data-page-node-id="PPkp4BNFzJ9dhjrbTMdWh8" class="sec-head">
+      <div data-page-node-id="bfJA8rUIs7uBpdV1YOpWPF" class="sec-num"><!--pnid:LIF8O5KJvV23FzmTMYtlUj-->03 / 方案</div>
+      <div data-page-node-id="AS3Mr6zWtLfx1vwMRh9I8c"><h2 data-page-node-id="VH2Q7J1NNxSqfzGhcQH82W"><!--pnid:dghjAph4Qf4KrHr6fTRRIa-->判断交给人，表达交给 Agent</h2><p data-page-node-id="CadqZ996wwRFvgtozFDh67"><!--pnid:HIRq0dJLkympHePfJkQzRn-->助手不替代听辨，而是接住人的判断，完成推理、校验与规范表达。</p></div>
+    </div>
+    <div data-page-node-id="MsUfzRwZyO0EdAHCnM1Kxh" class="sec-body">
+      <blockquote data-page-node-id="Mybx7n7GQMyIzmcGeRjStJ" class="quote-block">
+        <p data-page-node-id="A9PtJDVedqHXl44a9ciRL6"><!--pnid:MX5jjSzPnEX8GqpRMMgOBj-->听辨是人的专业能力；把判断写准、写全、写统一，是可以被系统化的能力。</p>
+        <cite data-page-node-id="B5mFIUy3WVM1qryDqoZdd7"><!--pnid:f3lvptT8s6ZFqVYLJhymY4-->—— 项目核心设计原则</cite>
+      </blockquote>
+      <div data-page-node-id="wTV9qAZnJVLIycEUYRxq8m" aria-label="判定流程" class="pipeline">
+        <div data-page-node-id="2a98VEKOaYMxBTi1yjnVNG" class="pipe"><span data-page-node-id="XG2cudyVbHXg4G6eK4zpj0" class="n"><!--pnid:vXdG1lTkbRx29n8pX9Eady-->01</span><b data-page-node-id="fmHzlPRUA7DKxHSb2imDT9"><!--pnid:wihVnXBEz42poQpQsYkwYx-->拆问题</b><span data-page-node-id="PUFMzCwLLbzC7bMg1ZEZC9"><!--pnid:GH8ejvT9jwIi0X6YueDB3J-->一段描述拆成独立问题</span></div>
+        <div data-page-node-id="iWQAPWQ7bKYaRjsA1TRQh8" class="pipe"><span data-page-node-id="9p9D0GIkFJgjDyN9KvOKSV" class="n"><!--pnid:Jms941GX3oyTpDYohJIH7z-->02</span><b data-page-node-id="XixStOqy9JFQYiacu2OWIi"><!--pnid:zIFyPSjTeJM3GAHmYm070V-->定主体</b><span data-page-node-id="LjGvZBVCTclQB2FeDKqNMp"><!--pnid:3kIx2crVuwZe2sbQWMjeGY-->人声 / 非语言人声 / 音效 / BGM</span></div>
+        <div data-page-node-id="tywPnbEegvgBdGh7XcntTf" class="pipe hl"><span data-page-node-id="dIAl4Ohn9D1AG4OWw2G8XU" class="n"><!--pnid:nk4ddpTfFMVloP4i4BXKxy-->03</span><b data-page-node-id="RXyFZf5GoZpKuq75u23K5Z"><!--pnid:yFsZUv0JIvDZS1cMZ6Ficw-->定类型</b><span data-page-node-id="GS37PYBqJGCvqQwTWRK34R"><!--pnid:sZ4ZetHmfB6zYw2E7r8wuA-->音质 · 指令遵循 · 音画同步</span></div>
+        <div data-page-node-id="e9h8tsjkLDTzJ8nHTdJ04k" class="pipe"><span data-page-node-id="FrolhhRb0n4GRqzq17r3u8" class="n"><!--pnid:gyFgEy4DWmtLUU0WwagRcs-->04</span><b data-page-node-id="lCofDuE8t6Rdz6IdL51rCS"><!--pnid:BzCo1DuZyL3407Zfqm3RGi-->查易混</b><span data-page-node-id="2QnmhmCJyQ7l546iKJlq3c"><!--pnid:j4UdPvOYjvFIzbp6WyIIZb-->按证据区分，不靠关键词</span></div>
+        <div data-page-node-id="XtdGFWKzWmkjpmpKlyzGbC" class="pipe"><span data-page-node-id="YsmNydnm9jsPgNG1SXA4nA" class="n"><!--pnid:maKrpYG1L5EX1Hb1gflUQd-->05</span><b data-page-node-id="sxBSRMRxvwGB5cgWkgF5y1"><!--pnid:atXGEpNdadunvA6X0oxt7r-->选标签</b><span data-page-node-id="ybzAafpc45YBVKkpHWfV7D"><!--pnid:5pSPQfHyXkNmU5Hcc4IPpL-->只用既有标签，不改等级</span></div>
+        <div data-page-node-id="7Vq2Ah7aTkf2F7RS4vkHGd" class="pipe hl"><span data-page-node-id="RrqgWWK1N3CSzwaM9ed5ce" class="n"><!--pnid:iZo3DGi12h5iHeIaQUdMNm-->06</span><b data-page-node-id="YfyBMi9gHQ5ZJtWDqdShOo"><!--pnid:4o6ecpXpeBq93NYxZ28KH9-->证据检查</b><span data-page-node-id="o8IV5HoZt6FYRdc1Eh5zA5"><!--pnid:V19QGinMY7RbTPpUqU7QKF-->依据不足只追问 1 个问题</span></div>
+        <div data-page-node-id="O1pdQI39QxuwBvWmPUYY9j" class="pipe"><span data-page-node-id="hmDiEzrKQml6tlMggm6Nny" class="n"><!--pnid:EMGlW9S3nGseypgwunbBpX-->07</span><b data-page-node-id="KLj7buTgWVZfXkHZ3rxgc1"><!--pnid:kWPPOslwrIcYH1YrZcVw3P-->写备注</b><span data-page-node-id="FAGqaYxiMkA6snebvs2Dv9"><!--pnid:vTYccKDn8Qkl6oR1bOz9iN-->主体 + 现象 + 影响</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-page-node-id="dq7Px35hzZkCaTZ0XJXvNP" class="blk reveal" id="capabilities">
+    <div data-page-node-id="YhC3bRLahWO7NDSCxhUFSv" class="sec-head">
+      <div data-page-node-id="UxiKivOgJY0E1YVeYHM94b" class="sec-num"><!--pnid:hfMyU89mcojXZudIVWQn5d-->04 / 能力</div>
+      <div data-page-node-id="t02kO8Ae6oHKzeHOALluao"><h2 data-page-node-id="2K1uFjn60f4kSKzCQVWfYm"><!--pnid:57VjGWj1ZV3lZTxO7GB8aA-->六项核心能力</h2><p data-page-node-id="kmub3IGQ0LWyoQBlBml5hj"><!--pnid:GxQaZZxQ4uTZi7YuLh9pDq-->除了「转写」，更重要的是让输出可信：会推断、会纠错、知道什么时候该停下来问人。</p></div>
+    </div>
+    <div data-page-node-id="9uC2n1HAJyGVoX6bRgN3ov" class="sec-body">
+      <div data-page-node-id="aRsCN2cbA14p97dqC4sIo8" class="bento">
+        <div data-page-node-id="RxH5N9wPXvKAWxVnGuT6OY" class="cap c1"><span data-page-node-id="ZzHR1j3Gg1qcrUmegf9SGI" class="ic"><!--pnid:oOiqKLW9OUDBz6W1xS1MLv-->CAP · 01</span><h3 data-page-node-id="x1J8OLn2tJi0RnhGmHGIKH"><!--pnid:s94GCwADAa1Aq5uyViB7t4-->口语转专业备注</h3><p data-page-node-id="k2Rnzk54RD8QKpemHz9AbR"><!--pnid:9TZ44qPRpHfPMsfGnviI1U-->按「声音主体 + 具体现象 + 听感影响」结构，把两三个字的口语扩写为可直接提交的规范备注；只写听感，不下技术定论。</p><div data-page-node-id="ITXpibHAkOj6Np9821QAne" class="eg"><!--pnid:X8XHEnNcEIC6LyDpi8PdmX-->「发闷」→ 人声发闷，缺少高频，音色不通透，清晰度不足。</div></div>
+        <div data-page-node-id="dvcrO8m8HkBN6TplGAjJ6O" class="cap c2"><span data-page-node-id="yeRXJWsbArI3z2hgwjCMoR" class="ic"><!--pnid:GWybMvLy4dJaROFpCN9Z73-->CAP · 02</span><h3 data-page-node-id="WhskSWRsLIv0zW4qU5YUrD"><!--pnid:UCH8AJhHldlHQ1THewieWT-->标签反向推断</h3><p data-page-node-id="pwjdNgmR1A0MukxL3OwmNq"><!--pnid:4s6OrUalq4wrnrxdaBzXyC-->不给编号、只说现象，也能推断对应标签与严重等级。</p></div>
+        <div data-page-node-id="m5Adx7fsSg4LRBEjoaQjDt" class="cap c3"><span data-page-node-id="qV4ybJH6QCulRshLlZagbI" class="ic"><!--pnid:V7v3pReolCu0c4pLttyybx-->CAP · 03</span><h3 data-page-node-id="TDaAcmb2w5UO6ldRpra0zd"><!--pnid:YCRxOTYSUImRGUSaH1aCqi-->录入校验纠错</h3><p data-page-node-id="szmklzrZuoufkyvJYcW4Qx"><!--pnid:iI37w8JqxTEK2ckHZ2FNQS-->编号与描述的声音主体对不上时，主动提示可能的笔误。</p></div>
+        <div data-page-node-id="GMyDH8goA5t0nMhqgn9X1h" class="cap c4"><span data-page-node-id="ogaMNJeJ3qlvhqUmpfVzeG" class="ic"><!--pnid:ijHf5nEnl6eAeCR4Yyxtf3-->CAP · 04</span><h3 data-page-node-id="TndxtHefRFQmMkLnaDPKwF"><!--pnid:QGv2JuFTE9wyENvTatIAre-->隐含需求识别</h3><p data-page-node-id="gGPchBPac2BCa1w5jaAFme"><!--pnid:6gLXf5pgRrXJC4FfzpFWLq-->从描述中读出需求依据，自动补充指令遵循类标签；没有依据时，不判「不遵循」。</p><div data-page-node-id="9XDsELUluOHuxKh9J5bhbC" class="eg"><!--pnid:vtsjvhFgrZpr7NMj1SSlpz-->「要求两个人笑，实际只有一个人」→ 自动补充「人声数量与需求不符」类标签。</div></div>
+        <div data-page-node-id="5nvOY9RSmjCAB5ImkHnVI5" class="cap c5"><span data-page-node-id="7cxWPfhs0fzRY3OOUwCa9T" class="ic"><!--pnid:WlnvWWtYjKwCiy03FK2H6i-->CAP · 05</span><h3 data-page-node-id="BptzBjsdU1NS5Ou1Hp8xaL"><!--pnid:EW1pRtp5YxSFP1wk7LBZNx-->歧义提醒，不替人拍板</h3><p data-page-node-id="JKeixW8USuqMSqSTahayjW"><!--pnid:IeA4yf3f4lV3g4vFFe4f24-->一个词可能对应两条严重等级不同的标签时，先给最可能结论，再列出备选与差异，交由人工确认。</p></div>
+        <div data-page-node-id="qmoyXnDXv4Tcx6J4RLl2qS" class="cap c6"><span data-page-node-id="ahicyB2zcvPUw7g6mi7T5D" class="ic"><!--pnid:4G3YpJTKDvNGu4SHtaiwWl-->CAP · 06</span><h3 data-page-node-id="ldt2n9zayWyzOEavUt3xpZ"><!--pnid:pPocZL6wqyOT57LUBkHXwS-->输出格式统一</h3><p data-page-node-id="bLxj5ZWwJy2bQ29l5kctdC"><!--pnid:s8HQFrqVXdbALLtZa9aOrl-->A/B 双视频共用问题写「AB」、各自问题合并一句；同类多标签合并备注；按严重等级排序。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-page-node-id="SJUv0EMlsAm7wMn8aJrhC0" class="blk reveal" id="examples">
+    <div data-page-node-id="B2MseDYxX7kd710Cbfmfor" class="sec-head">
+      <div data-page-node-id="OnZxhTkZXDFKj8XvkdgBdA" class="sec-num"><!--pnid:x3sW64Hm51w3VV5gfPI3bF-->05 / 前后对比</div>
+      <div data-page-node-id="1JnSz5XL2fmmNBJca4hw5o"><h2 data-page-node-id="MJDVxnF8n34a73XIkKYTuL"><!--pnid:Q4HSLYGZcevEsQSyfcUGye-->同一句口语，输出变成了什么</h2><p data-page-node-id="savHTpHJqWhGFSAhTZZeUs"><!--pnid:HPfOZoKYpzjlLopPapLohi-->以下示例均为脱敏示意，标签名称为概括性描述，不对应任何真实评测规范条目。</p></div>
+    </div>
+    <div data-page-node-id="hmKictMalEXHxVtmkI13b8" class="sec-body">
+      <div data-page-node-id="zOpc6upj8O54XLSV3sR1jl" class="cmp">
+        <div data-page-node-id="2w5bhI4lTJ7z3hO7cf9w7w" class="cmp-row">
+          <div data-page-node-id="hC8Mr8L4keLOscrEJ8U8rB" class="cmp-in"><span data-page-node-id="f5Xg3TyZ1DJUI6J2If6H2N" class="cap-l"><!--pnid:UOnzHc3H1LNPMIYlI5ACue-->评测员输入</span><div data-page-node-id="vyIe2Zc1K0J6eb5tif0KpP" class="say"><!--pnid:Mj7DnhORNMdoxdQwQDD140-->a 闷，b 颗粒感</div><div data-page-node-id="FwXxR1TAjp3qmoQImmxN69" class="why"><!--pnid:nxh6BXuZgrdTYSja090VDV-->两个视频各有问题 → 合并成一句</div></div>
+          <div data-page-node-id="gPpxSbv4mtfSCJ0TLc7qCn" class="cmp-out"><span data-page-node-id="2a1HtY8I2umJchaNqtgqVT" class="cap-l"><!--pnid:HisPrjp92hvv2WutQx7mMP-->助手输出</span><span data-page-node-id="1b6wRLjeoWyqvWQzD5f23K" class="tag t-hi"><!--pnid:MSpKaFrDS39AmnoE71SPSX-->音质类 · 音效清晰度｜高</span><p data-page-node-id="8yf0ho2TUABRWllCLsGPk7" class="note"><!--pnid:ev5qMnE7dZGlcDvzwoFgsz-->A 音效发闷，缺少高频，清晰度不足；B 音效有明显颗粒感，声音不平滑、发糙，质量差。</p></div>
+        </div>
+        <div data-page-node-id="iNDswrqIuJclKBjW23NY6T" class="cmp-row">
+          <div data-page-node-id="QW3pJ3jdFLQN0hgO2cQWWD" class="cmp-in"><span data-page-node-id="KfMCEIH2PSL64DKmxDEX9j" class="cap-l"><!--pnid:5BgFge0pdkYetAO6NEs9aH-->评测员输入</span><div data-page-node-id="BD8mwvmT7nre5cROf9er4I" class="say"><!--pnid:UhgrwMKCchb45OHLaZS6HP-->人声发闷，没有脚步声</div><div data-page-node-id="YcuhwxNKWvPAg2pF5NALVX" class="why"><!--pnid:SdAwsrfwsKwuTE3JBJdYOf-->跨类别问题 → 分组输出、按等级排序</div></div>
+          <div data-page-node-id="Sx6hWqykpwEUuPLk1fMhv9" class="cmp-out"><span data-page-node-id="AG9gSwc4XyBCyqyUXgUz33" class="cap-l"><!--pnid:pE7fS0m0BO6YgoO5Rv2XwH-->助手输出</span><span data-page-node-id="k1HUaq2qLsZEB5JloWF8qD" class="tag t-hi"><!--pnid:p1wDKZvnxTfgjxWGFZ9pDw-->音质类 · 人声清晰度｜高</span><p data-page-node-id="1zonimP5FYryTrispz5w1R" class="note"><!--pnid:Q9a7YnhlQlXDtXO2bVYRUV-->AB 人声发闷，缺少高频，音色不通透。</p><span data-page-node-id="Hb5dUctJBiwKERUtYDvZ3K" class="tag t-mid" style="margin-top:8px"><!--pnid:erkviyNIKijDyKJrhTj7JM-->音画同步类 · 动作音效缺失｜中</span><p data-page-node-id="gfqp47cNA36yGEMev6LI81" class="note"><!--pnid:znzMDtZvFW0Xv8a1zTmiUm-->AB 画面中人物走动时没有脚步声，核心动作音效缺失。</p></div>
+        </div>
+        <div data-page-node-id="bVPPmf58dmxYQ9IzyzVKHu" class="cmp-row">
+          <div data-page-node-id="3lrzb9rwltzKgsnUlTKdmd" class="cmp-in"><span data-page-node-id="rMWLwE9nk43WEfPBGFbx68" class="cap-l"><!--pnid:XRPOWL1bJwfJI7hP8emD7O-->评测员输入</span><div data-page-node-id="TkZJFLGb4EJRriLLpBswY7" class="say"><!--pnid:2Fr27t0Z1sElvOS3YFuwuE-->（人声类编号）音效发闷严重</div><div data-page-node-id="jWi1MiRBs9583yG56Fkzyi" class="why"><!--pnid:iw06d0SZ9tLFrqhHJJjMeB-->编号与声音主体冲突 → 纠错提示</div></div>
+          <div data-page-node-id="a3EZ1V0C9UeQ4pM4B9IKMT" class="cmp-out"><span data-page-node-id="tIGdBwikgcBiUh3bWcIV0b" class="cap-l"><!--pnid:8giIyeJK7NwNgBg72hmud1-->助手输出</span><span data-page-node-id="m8xTIqnyoB54jCQYYn9z30" class="tag t-hi"><!--pnid:1o2WvFRrYtPDLanyczH86l-->音质类 · 音效清晰度｜高</span><p data-page-node-id="9UsgEXw9aetcLV1sdsiaxj" class="note"><!--pnid:Z5cUplzx6gJ36l8vr9nph0-->AB 音效严重发闷，高频明显缺失，层次不清，清晰度不足。</p><div data-page-node-id="tK5m03fk7eQ14nvTkpezXo" class="flag"><!--pnid:geeBYTAuOgV5g4tpZ8m0ht-->待确认：输入的是人声类编号，与「音效」主体不一致，已按音效类输出，请确认是否笔误。</div></div>
+        </div>
+        <div data-page-node-id="uTnUjVcZUriy3L2aY8W0P6" class="cmp-row">
+          <div data-page-node-id="HY2liNiPMJu7TO7rb61kcS" class="cmp-in"><span data-page-node-id="Ts0JHU0Ihd019DOt6hPTDc" class="cap-l"><!--pnid:GOylC6RUq9AVb699HwaKHY-->评测员输入</span><div data-page-node-id="EVdgsNNA7bq2e7z5HXPhAx" class="say"><!--pnid:qePYcRRv2a31XiOXF7NqIE-->武器金属声刺耳</div><div data-page-node-id="xFKxawWv41mZealmgNYpjt" class="why"><!--pnid:8recGVekDpo8TOUd5POwNT-->一词多义、等级差大 → 给出备选</div></div>
+          <div data-page-node-id="M0px66pDdgq2Alo4B6Ddf2" class="cmp-out"><span data-page-node-id="cIc7vxB63hZVJFjMBjf9VN" class="cap-l"><!--pnid:sf4QX3nFQWQR6XcuSkpG2D-->助手输出</span><span data-page-node-id="UkyThbtrXrqcBgwkShqlT6" class="tag t-hi"><!--pnid:yc7UAoMjnBqP8b2HAeqqH0-->音质类 · 音效失真｜高</span><p data-page-node-id="mQhxJemGJXQ8Cmg1RjlB5C" class="note"><!--pnid:6uKPCiZpO3Xh1jCUiJ8srq-->武器碰撞的金属声刺耳，高频过冲，疑似削波失真，听感不适。</p><div data-page-node-id="jwwE27ur41zHc8IiJSLQNV" class="flag"><!--pnid:p9YIYA7zDSDixqLrjEfqP8-->待确认：若金属声本身正常、只是额外多了一层尖锐杂音，应改为「杂音类｜低」标签。</div></div>
+        </div>
+      </div>
+      <p data-page-node-id="VYdoqVgLGTmgUCk8CEYvNu" class="disclaimer"><!--pnid:pcBTTq8CUvmygR9qX44ysE-->注：示例中的「高 / 中 / 低」为示意性严重程度，真实分级与标签体系不在本页展示。</p>
+    </div>
+  </section>
+
+  <section data-page-node-id="IQCEDWQklWOLmlTFBHPCSt" class="blk reveal" id="iteration">
+    <div data-page-node-id="SQ9XN58OT3e3y0Lszl1mVM" class="sec-head">
+      <div data-page-node-id="sK7PUJx0akKrVAnJlnSeJ0" class="sec-num"><!--pnid:jUpzKHtI9TVUXXxwggOeZH-->06 / 迭代</div>
+      <div data-page-node-id="us4u5z3m4AHnJha2IqPZ6s"><h2 data-page-node-id="D9zOu1bwlPFsKkzBBwxxUk"><!--pnid:dgCSWMiutPg2AwlRaDxSrI-->在真实标注里一轮轮打磨</h2><p data-page-node-id="dmn5Lwc8rUpxhaXdxNxrnm"><!--pnid:vyHLMwH4WMEyk88GGBI0jS-->每一次改动都来自实际使用中遇到的问题。</p></div>
+    </div>
+    <div data-page-node-id="OM8gxXTPIqYR7gwT7z5H7C" class="sec-body">
+      <ol data-page-node-id="c6CZlzrG1qgQ5c1yXmew3K" class="timeline">
+        <li data-page-node-id="ICOAEge2tfCE4oOAMzFTcB"><span data-page-node-id="tNrPRqXE7lzYw8x1DLmC0D" class="v"><!--pnid:VabkjBAvwkD9FsGRAu5SkS-->V1</span><b data-page-node-id="cpBwqBwftNiDZYyZXhFeyj"><!--pnid:wl0cZv5GGgQ8lUpWA7W1z8-->听感 → 标签匹配</b><p data-page-node-id="0a10eM6hydeiXDApbJycjm"><!--pnid:v9rxG6iqtV6tykhOAWKBKm-->建立判定流程与易混区分规则，解决「标什么」的问题。</p></li>
+        <li data-page-node-id="M9PizqSjtfyT755YxjAEwl"><span data-page-node-id="LASLPoVajcUfuCWGlVR1j8" class="v"><!--pnid:O3yPnjefDaJ81vxOYzUHqR-->V2</span><b data-page-node-id="wIOb1469k3o8CgJd0xjx6u"><!--pnid:P0Cb1KybSpGuLeM3rQn013-->编号快捷输入</b><p data-page-node-id="xWGRXYyg9BX2c9KoaO4NGx"><!--pnid:8vNL9txZlPxu1EMhyB3uFi-->设计前缀约定，消除不同类别编号重复带来的歧义；输入从一句话缩短到「编号 + 两三个词」。</p></li>
+        <li data-page-node-id="uMOfM2x27Kt9rLwYoPMo9X"><span data-page-node-id="CAAS1aa5jsJXvUdbC8FIfJ" class="v"><!--pnid:V56KBcyAlGFpguoBwFJjL1-->V3</span><b data-page-node-id="YLqyII9qyUvoCthATGkndD"><!--pnid:EjY5QwVlCBaguACZJVPaH7-->输出格式约定</b><p data-page-node-id="RKHYJYsWvmgWEnfQwuAcgT"><!--pnid:93NL11b5XvpGtAgStmx2YR-->统一 A/B 双视频写法、同类标签合并、等级排序与「待补充 / 待确认」提示，让备注拿来就能交。</p></li>
+        <li data-page-node-id="Ds7dh0oti3zIyBBUXUwbzo"><span data-page-node-id="GZbJ2b8KdiZ2EYWXSb81rB" class="v"><!--pnid:ISrfI3alfFTfGAoyw03xje-->V4</span><b data-page-node-id="gIUGQx66yEmhnL3IWT8vxJ"><!--pnid:7Ea0v7lousIxDBePTID5wH-->口径固化与推广</b><p data-page-node-id="1J8ZsPSkN6CLfBYtP9K64c"><!--pnid:ghGElcZCJTEJeZAVhWir3e-->把会话中沉淀的约定全部写入 Agent 并重新打包，团队成员导入后输出完全一致；同步整理规则文档与可视化速查页。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section data-page-node-id="iEdo6Ed3xVIuZfMZrJBxdr" class="blk reveal" id="results">
+    <div data-page-node-id="jZngqDpIUWxNzk0eY3mlZx" class="sec-head">
+      <div data-page-node-id="YOJQ80i7m9KNOqNhhUtjcf" class="sec-num"><!--pnid:x9NTZq6Tp8GyY3j6JhI2CL-->07 / 成果</div>
+      <div data-page-node-id="Kq1NcLCmG9j00BotmkYpwK"><h2 data-page-node-id="phdKTpuFFOQCKWlPZKP4x2"><!--pnid:C0JeP9CAp6nugylEX23KjB-->更快，也更一致</h2><p data-page-node-id="iXO6oCwky33jbwsVDbaU32"><!--pnid:bRPZksQLVCRRNs3pvkTtFC-->效率提升之外，更大的价值是团队备注口径的统一。</p></div>
+    </div>
+    <div data-page-node-id="mLZJgrDwihYJJgo1ZNuGfr" class="sec-body">
+      <div data-page-node-id="B4Mfb6D7T3UdsTT1V6jlo9" class="results">
+        <div data-page-node-id="hEhyWzIa3OqwkOUlvWPLgD" class="res-main">
+          <div data-page-node-id="MsZY474nGYg12hiq2mNm0x" class="big"><!--pnid:02toRe8lnERCtkh3GSuDAd-->−33%<small data-page-node-id="wJsdQYZlMIwYHQc0z62Wx3"><!--pnid:ZCEDortqrE5TVlvwMHMFTa-->单条标注耗时</small></div>
+          <p data-page-node-id="YQ9ZEyejdj6szKtmNNg0xD"><!--pnid:GPSGXUC08RuLWczZXSeJV9-->单条标注平均耗时由约 360 秒降至约 240 秒。</p>
+          <div data-page-node-id="T83qlYtgKqXLbaMm2C1Tso" class="bar"><span data-page-node-id="1rXdfmbvD1y9m47GoljLo9"><!--pnid:sRTmQxTHsVWO7GEDmYBJx2-->使用前 · 360 秒</span><div data-page-node-id="5Tn6bFAPEy67Kn4UGTN9Cy"></div><span data-page-node-id="gsHiswIqBgJX0hpmjbTBrv"><!--pnid:6n6oB7a2COmFe01SJ7kRiK-->使用后 · 240 秒</span><div data-page-node-id="vCuBP4QhGxfXMHwawECNjf" class="after"></div></div>
+        </div>
+        <div data-page-node-id="6e4udnCW41vmzfWZu4e2i4" class="res-list">
+          <div data-page-node-id="syo7UiOhpSWWHqbZivELGf" class="res-item"><b data-page-node-id="OxTdGkVxp9e1ieBFANIyKv"><!--pnid:X6iyLFoIG3cZp03S86hTpj-->7 人团队推广使用</b><span data-page-node-id="miu8nsklBrqnTsbcH1zFWq"><!--pnid:g4sEf1EyFzOzrf1nhewxTy-->统一口径打包分发，成员输出格式一致</span></div>
+          <div data-page-node-id="ZLVMZTWZguiqbJapDcRZfN" class="res-item"><b data-page-node-id="jt2J7XQpTNQ9PvzaVxD4Tj"><!--pnid:nJMNj04zjJzOWGgOo3ezaj-->备注口径统一</b><span data-page-node-id="Xb2vuJpTvijLYqOHXUjdLm"><!--pnid:O9ArBZTWuLUJySId6ZOHHz-->同类问题写法一致，复核时无需反复回听确认</span></div>
+          <div data-page-node-id="o100qWTR3u9dSC909Hc3LJ" class="res-item"><b data-page-node-id="622Pn1pjR9a1dJxDFi7q1g"><!--pnid:61WRnCZpdUHJ3ONeNaS3z9-->12 个典型案例文档</b><span data-page-node-id="B4ZrZHLw8AA46TagUBQHom"><!--pnid:kcsj9K0R8ooeNsnmeG1guR-->附完整判定过程与易错点，可用于新人培训</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-page-node-id="vQl8wbbuOOD1gE5BNiM9Rc" class="blk reveal" id="reflection">
+    <div data-page-node-id="X7PFhKUCvcEYBbKGNAqmqJ" class="sec-head">
+      <div data-page-node-id="1u5tFT4b5swkqSFiklVwOP" class="sec-num"><!--pnid:SErkxDFGKiOyXNOftDlS3C-->08 / 反思</div>
+      <div data-page-node-id="u623uB8vJ1aR6ABn2wvqyv"><h2 data-page-node-id="Axd5duPEfjkr9obzutrobL"><!--pnid:hXnrHu8uBHjj8LZdUmOlAA-->复盘与下一步</h2><p data-page-node-id="8yBNQ8waB7tDNLJ7ElPPb7"><!--pnid:WVFkd4f0mvxXrRLuJaFfKK-->做对的事、踩过的坑，以及接下来想做的。</p></div>
+    </div>
+    <div data-page-node-id="RKB2INtR9VdR91iBxmpbEd" class="sec-body">
+      <details data-page-node-id="3Mwq3RulAD5yGjJVNTEKGf" open>
+        <summary data-page-node-id="RzeYUTMKXhNfLF6AHh4NL3"><!--pnid:UQBUa5eViKp9x6Ns0bpYzC-->关键设计取舍</summary>
+        <ul data-page-node-id="FDVtTtpDt7PTuKGL3DyKRI">
+          <li data-page-node-id="cTdAFSBXhN3Wk08bpIQr42"><strong data-page-node-id="mVYoBUgiDlqTvfrmkwSSNy"><!--pnid:NnW4qzLlCoQTCrNFfwmR1b-->不让 Agent 听音频：</strong><!--pnid:sUxDkYy9xu6mecsw48gDn2-->听辨由人负责，Agent 只基于人的描述推理，定位清晰、结果可信。</li>
+          <li data-page-node-id="Ee27JC9W53WGB7nJaolRfJ"><strong data-page-node-id="MS6efZV1pxKXsV0mVVQTLD"><!--pnid:5tjn7t4WLwke06TXrrgiKr-->宁可停下来问，也不编造：</strong><!--pnid:bD6sMHcpLmKhlTCq9mIBLq-->证据不足时只追问一个关键问题；拿不准就标「待确认」。</li>
+          <li data-page-node-id="wCSHuhb0x6KsICLtSNBoNg"><strong data-page-node-id="oLrOUL5AZy2GXaV64zbusH"><!--pnid:tTOcorjQ7zsg9tEnHkg4QI-->只用既有标签：</strong><!--pnid:zeNsJ6EEJF63QBkr1ypKyJ-->不自造标签、不调整等级，保证与团队规范完全对齐。</li>
+        </ul>
+      </details>
+      <details data-page-node-id="H1Hv7edm8srjyoAH4579oY">
+        <summary data-page-node-id="QU1ZUMxI8se2oJAw9WtRFY"><!--pnid:4w5kZTfPaMRfesp2Srfsf0-->踩过的坑</summary>
+        <ul data-page-node-id="0keze5mz4Mv8i7WXFj9LCh">
+          <li data-page-node-id="y0PHd3VUiZs8T4y0zPMj8B"><!--pnid:TuSFsVvYBZ6zX6qBVZVLpp-->约定只留在个人会话里时，同事用同一个 Agent 效果并不一致——最终把全部口径写进 Agent 本体才真正统一。</li>
+          <li data-page-node-id="es84wsBezHjgmd412B5q6L"><!--pnid:kMX4tV7in2S8RXG8z8zTeU-->关键词硬套会错标，例如同一个「刺耳」可能对应两条等级差距很大的标签，必须按证据区分。</li>
+        </ul>
+      </details>
+      <details data-page-node-id="P19NpbQFbImHMl7xcPeD2B">
+        <summary data-page-node-id="ZnTCWWUEMxJmo3HGO9MYdo"><!--pnid:zEyn1fofRTkrzSvaWn9j1L-->下一步计划</summary>
+        <ul data-page-node-id="ovTcyF9HxMrr3g4YxMUt0E">
+          <li data-page-node-id="Z1TrPu65yzloz6JbwPqdPq"><!--pnid:kvxAgSg1g2pWOrsjHdnLrQ-->随评测规范更新同步维护规则库。</li>
+          <li data-page-node-id="c55BmBUFZDfm8fR3jIocvY"><!--pnid:NdJr7qsQNiUr1j7khiJoRZ-->统计高频「待确认 / 口径待确认」场景，反馈给规范负责人补齐规则空白。</li>
+          <li data-page-node-id="y5eRSxspqsrr0yIOrz5HW5"><!--pnid:OEHIEFD21q8aoBFH3ZCgXU-->探索与自研音频质量检测工具结合，用客观指标辅助主观判断。</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+</div>
+
+<footer data-page-node-id="z6FkOSCLRKmIzvE4pGsUpc" class="doc-footer">
+  <div data-page-node-id="TVR7qalcLJ8bZNGl585IKs" class="wrap">
+    <div data-page-node-id="ZeBuBVpkXIfEl1sNt5nwFr" class="safe"><!--pnid:vewhtj45DMMLhk4mB88RkY-->信息安全说明：本页仅展示项目思路、设计方法与个人成果。页面中的标签名称、严重程度与示例均为脱敏示意，不包含任何内部评测规范原文、标签编号、分级标准或业务数据。</div>
+    <div data-page-node-id="LrW0FZD4S2zEq1x5LntiaZ"><!--pnid:g0vk6QSf5s6Kj7B81ye2RB-->代欣辰 · 2026</div>
+  </div>
+</footer>
+
+<script data-page-node-id="zzDsf82lfHrB5jRhfpeFRu" data-pnid-children="ZMQUiQ1q0tJRZEVBcy8kz4">
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) { els.forEach(function (el) { el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
